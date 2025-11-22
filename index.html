@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VelvetNut Order Form</title>
+  <style>
+    /* Body styling */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom, #fff7e6, #fef9f6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* Logo styling */
+    img.logo {
+      width: 150px;
+      margin-bottom: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #d2691e;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* Form container */
+    form {
+      background: #fff3e0;
+      padding: 25px 20px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    /* Input fields */
+    input, textarea, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+      font-size: 16px;
+    }
+
+    /* Submit button */
+    button {
+      background: #d2691e;
+      color: white;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #c1581d;
+    }
+
+    /* Status message */
+    #status {
+      margin-top: 15px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 500px) {
+      form {
+        padding: 20px;
+      }
+      img.logo {
+        width: 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Logo -->
+  <img src="velvetnut-logo.png" alt="VelvetNut Logo" class="logo">
+
+  <h2>VelvetNut Order Form</h2>
+
+  <!-- Form -->
+  <form id="orderForm">
+    <label>Name:</label>
+    <input type="text" id="name" placeholder="Enter your name" required>
+
+    <label>Telephone:</label>
+    <input type="tel" id="telephone" placeholder="Enter your phone number" required>
+
+    <label>Location:</label>
+    <input type="text" id="location" placeholder="Enter your location" required>
+
+    <label>Item:</label>
+    <input type="text" id="item" placeholder="Enter the item" required>
+
+    <label>Pcs:</label>
+    <input type="number" id="pcs" placeholder="Enter quantity" required>
+
+    <button type="submit">Submit Order</button>
+  </form>
+
+  <p id="status"></p>
+
+  <script>
+    const BOT_TOKEN = "8567035305:AAFNy-7Tx6KlG4opOJzAdrRYNxa4alSV8KE";
+    const CHAT_ID = "473107696";
+
+    document.getElementById("orderForm").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const telephone = document.getElementById("telephone").value;
+      const location = document.getElementById("location").value;
+      const item = document.getElementById("item").value;
+      const pcs = document.getElementById("pcs").value;
+
+      const message = 
+        "📦 *New VelvetNut Order*\n\n" +
+        "👤 *Name:* " + name + "\n" +
+        "📞 *Telephone:* " + telephone + "\n" +
+        "📍 *Location:* " + location + "\n" +
+        "🍪 *Item:* " + item + "\n" +
+        "🔢 *Pcs:* " + pcs;
+
+      fetch(https://api.telegram.org/bot${BOT_TOKEN}/sendMessage, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          chat_id: CHAT_ID,
+          text: message,
+          parse_mode: "Markdown"
+        })
+      })
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById("status").innerText = "✅ Order sent successfully!";
+        document.getElementById("orderForm").reset();
+      })
+      .catch(error => {
+        console.error(error);
+        document.getElementById("status").innerText = "❌ Error sending order!";
+      });
+    });
+  </script>
+
+</body>
+</html>
